@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["crates/minai-core", "bins/minai"]
+# bins/minai-esp32 es workspace propio (toolchain espidf distinta) — NO agregarlo aquí.
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+minai-core = { path = "crates/minai-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+ureq = { version = "2", default-features = false, features = ["gzip"] }
+argh = "0.1"
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
