@@ -1,0 +1,4 @@
+[toolchain]
+channel = "nightly"
+# Xtensa requiere el fork instalado por espup:
+# channel = "esp"  (con toolchain nombrada por espup)
