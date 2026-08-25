@@ -1,0 +1,27 @@
+# minai ESP32 — sdkconfig optimizado para tamaño y heap
+CONFIG_IDF_TARGET="esp32c3"
+
+# tamaño de flash / particiones custom (app grande)
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# optimización agresiva
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_COMPILER_OPTIMIZATION_CHECKS_SILENT=y
+
+# logs mínimos
+CONFIG_LOG_DEFAULT_LEVEL_ERROR=y
+CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y
+
+# sin bluetooth (ahorra ~200KB+)
+CONFIG_BT_ENABLED=n
+
+# stack del main: JSON allocs + REPL
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+
+# heap: permitir alloc en PSRAM si existe (clásico con PSRAM)
+CONFIG_SPIRAM_USE_MALLOC=n
+
+# TLS: bundle de certs solo si feature tls está activa en Cargo
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_ENABLE_FULL_PUBLIC_KEY=n
